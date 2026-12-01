@@ -15,8 +15,13 @@ st.set_page_config(
 )
 
 # ── Custom CSS ────────────────────────────────────────────────
-st.markdown("""
 <style>
+[data-testid="stAppViewContainer"] {
+    background-color: #f0eeff;
+}
+[data-testid="stHeader"] {
+    background-color: #f0eeff;
+}
 .main { background-color: #f0eeff; }
 .title { text-align: center; font-size: 3rem; font-weight: bold; color: #1a1a2e; }
 .subtitle { text-align: center; color: #666; font-size: 1.1rem; margin-bottom: 2rem; }
@@ -26,7 +31,6 @@ st.markdown("""
 .low { background-color: #fffde7; border-left: 5px solid #ffc107; padding: 10px; border-radius: 5px; margin: 5px 0; }
 .fair { background-color: #e8f5e9; border-left: 5px solid #4caf50; padding: 10px; border-radius: 5px; margin: 5px 0; }
 </style>
-""", unsafe_allow_html=True)
 
 # ── Constants ─────────────────────────────────────────────────
 CATEGORY_NAMES = [

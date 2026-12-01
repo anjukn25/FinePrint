@@ -17,7 +17,7 @@ st.set_page_config(
 # ── Custom CSS ────────────────────────────────────────────────
 st.markdown("""
 <style>
-.main { background-color: #f8f9fa; }
+.main { background-color: #f0eeff; }
 .title { text-align: center; font-size: 3rem; font-weight: bold; color: #1a1a2e; }
 .subtitle { text-align: center; color: #666; font-size: 1.1rem; margin-bottom: 2rem; }
 .metric-box { background: white; border-radius: 10px; padding: 20px; text-align: center; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }

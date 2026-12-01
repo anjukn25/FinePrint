@@ -1,0 +1,7 @@
+streamlit        # Web app framework for the UI
+torch            # PyTorch for model inference
+transformers     # Legal-BERT tokenizer and model
+huggingface_hub  # Download model from Hugging Face
+pandas           # Results table and CSV download
+plotly           # Interactive bar chart visualization
+sentencepiece    # Required by Legal-BERT tokenizer

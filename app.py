@@ -11,137 +11,195 @@ st.set_page_config(page_title="FinePrint — Unfair Clause Detector", page_icon=
 
 st.markdown("""
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
-
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
 * { font-family: 'Inter', sans-serif; }
 
 [data-testid="stAppViewContainer"] {
-    background: linear-gradient(135deg, #1a0533 0%, #16213e 50%, #0f0c29 100%);
+    background: linear-gradient(160deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
     min-height: 100vh;
 }
 [data-testid="stHeader"] { background: transparent; }
-[data-testid="stSidebar"] { background: #1a0533; }
 
-/* Main text */
-h1, h2, h3, h4, p, label, .stMarkdown { color: #e0d7ff !important; }
+/* Input text area - light colored box */
+[data-testid="stTextArea"] textarea {
+    background: #f8f7ff !important;
+    border: 2px solid rgba(167,139,250,0.5) !important;
+    border-radius: 14px !important;
+    color: #1a1a2e !important;
+    font-size: 14px !important;
+    padding: 14px !important;
+}
+[data-testid="stTextArea"] textarea:focus {
+    border: 2px solid #a855f7 !important;
+    box-shadow: 0 0 0 3px rgba(168,85,247,0.2) !important;
+}
+[data-testid="stTextArea"] label {
+    color: #c4b5fd !important;
+    font-weight: 600 !important;
+    font-size: 15px !important;
+}
 
 /* Metric boxes */
 [data-testid="metric-container"] {
-    background: rgba(255,255,255,0.05);
-    border: 1px solid rgba(255,255,255,0.1);
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(167,139,250,0.25);
     border-radius: 16px;
-    padding: 15px;
+    padding: 18px;
     backdrop-filter: blur(10px);
 }
-[data-testid="stMetricValue"] { color: #c084fc !important; font-weight: 700; }
-[data-testid="stMetricLabel"] { color: #a78bfa !important; }
-
-/* Text area */
-[data-testid="stTextArea"] textarea {
-    background: rgba(255,255,255,0.05) !important;
-    border: 1px solid rgba(167,139,250,0.3) !important;
-    border-radius: 12px !important;
-    color: #e0d7ff !important;
-    font-size: 14px;
-}
+[data-testid="stMetricValue"] { color: #c084fc !important; font-weight: 800 !important; font-size: 2rem !important; }
+[data-testid="stMetricLabel"] { color: #a78bfa !important; font-weight: 600 !important; }
 
 /* Analyze button */
 [data-testid="baseButton-primary"] {
-    background: linear-gradient(135deg, #7c3aed, #a855f7) !important;
+    background: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%) !important;
     border: none !important;
-    border-radius: 12px !important;
-    font-weight: 600 !important;
-    font-size: 16px !important;
-    padding: 12px !important;
+    border-radius: 14px !important;
+    font-weight: 700 !important;
+    font-size: 17px !important;
     letter-spacing: 1px !important;
-    box-shadow: 0 4px 20px rgba(124,58,237,0.5) !important;
-    transition: all 0.3s ease !important;
+    box-shadow: 0 6px 25px rgba(124,58,237,0.5) !important;
+    color: white !important;
+    padding: 14px !important;
 }
 
 /* Download button */
 [data-testid="baseButton-secondary"] {
     background: rgba(255,255,255,0.05) !important;
-    border: 1px solid rgba(167,139,250,0.4) !important;
-    border-radius: 12px !important;
+    border: 2px solid rgba(167,139,250,0.4) !important;
+    border-radius: 14px !important;
     color: #c084fc !important;
     font-weight: 600 !important;
 }
 
 /* Info box */
 [data-testid="stInfo"] {
-    background: rgba(124,58,237,0.15) !important;
-    border: 1px solid rgba(167,139,250,0.3) !important;
+    background: rgba(124,58,237,0.12) !important;
+    border: 1px solid rgba(167,139,250,0.25) !important;
     border-radius: 12px !important;
     color: #e0d7ff !important;
 }
 
-/* Progress bar */
-[data-testid="stProgressBar"] > div { background: #7c3aed !important; }
+/* Progress */
+[data-testid="stProgressBar"] > div { background: linear-gradient(90deg, #7c3aed, #a855f7) !important; }
 
-/* Divider */
-hr { border-color: rgba(167,139,250,0.2) !important; }
+/* Warning */
+[data-testid="stAlert"] {
+    background: rgba(234,179,8,0.1) !important;
+    border: 1px solid rgba(234,179,8,0.3) !important;
+    border-radius: 12px !important;
+    color: #fde68a !important;
+}
+
+hr { border-color: rgba(167,139,250,0.15) !important; }
 
 /* Clause cards */
 .card-high {
-    background: linear-gradient(135deg, rgba(239,68,68,0.15), rgba(239,68,68,0.05));
-    border: 1px solid rgba(239,68,68,0.4);
-    border-left: 4px solid #ef4444;
-    border-radius: 12px;
-    padding: 16px 20px;
-    margin: 8px 0;
+    background: linear-gradient(135deg, rgba(239,68,68,0.12), rgba(239,68,68,0.04));
+    border: 1px solid rgba(239,68,68,0.35);
+    border-left: 5px solid #ef4444;
+    border-radius: 14px;
+    padding: 18px 22px;
+    margin: 10px 0;
     backdrop-filter: blur(5px);
 }
 .card-medium {
-    background: linear-gradient(135deg, rgba(249,115,22,0.15), rgba(249,115,22,0.05));
-    border: 1px solid rgba(249,115,22,0.4);
-    border-left: 4px solid #f97316;
-    border-radius: 12px;
-    padding: 16px 20px;
-    margin: 8px 0;
+    background: linear-gradient(135deg, rgba(249,115,22,0.12), rgba(249,115,22,0.04));
+    border: 1px solid rgba(249,115,22,0.35);
+    border-left: 5px solid #f97316;
+    border-radius: 14px;
+    padding: 18px 22px;
+    margin: 10px 0;
     backdrop-filter: blur(5px);
 }
 .card-low {
-    background: linear-gradient(135deg, rgba(234,179,8,0.15), rgba(234,179,8,0.05));
-    border: 1px solid rgba(234,179,8,0.4);
-    border-left: 4px solid #eab308;
-    border-radius: 12px;
-    padding: 16px 20px;
-    margin: 8px 0;
+    background: linear-gradient(135deg, rgba(234,179,8,0.12), rgba(234,179,8,0.04));
+    border: 1px solid rgba(234,179,8,0.35);
+    border-left: 5px solid #eab308;
+    border-radius: 14px;
+    padding: 18px 22px;
+    margin: 10px 0;
     backdrop-filter: blur(5px);
 }
 .card-fair {
-    background: linear-gradient(135deg, rgba(34,197,94,0.15), rgba(34,197,94,0.05));
-    border: 1px solid rgba(34,197,94,0.4);
-    border-left: 4px solid #22c55e;
-    border-radius: 12px;
-    padding: 16px 20px;
-    margin: 8px 0;
+    background: linear-gradient(135deg, rgba(34,197,94,0.12), rgba(34,197,94,0.04));
+    border: 1px solid rgba(34,197,94,0.35);
+    border-left: 5px solid #22c55e;
+    border-radius: 14px;
+    padding: 18px 22px;
+    margin: 10px 0;
     backdrop-filter: blur(5px);
 }
-.card-title { font-weight: 700; font-size: 15px; color: #e0d7ff; margin-bottom: 6px; }
-.card-text { font-size: 14px; color: #c4b5fd; margin-bottom: 6px; }
+.card-verdict { font-weight: 700; font-size: 15px; color: #e0d7ff; margin-bottom: 8px; }
+.card-sentence { font-size: 14px; color: #c4b5fd; margin-bottom: 8px; line-height: 1.6; }
 .card-meta { font-size: 12px; color: #9ca3af; }
 
-/* Section headers */
-.section-header {
-    background: linear-gradient(135deg, rgba(124,58,237,0.2), rgba(168,85,247,0.1));
+/* Info panels */
+.info-panel {
+    background: rgba(255,255,255,0.05);
     border: 1px solid rgba(167,139,250,0.2);
-    border-radius: 12px;
-    padding: 12px 20px;
-    margin: 20px 0 15px 0;
-    color: #c084fc !important;
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 16px;
+}
+.info-title {
+    color: #c084fc;
+    font-weight: 700;
+    font-size: 15px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.info-step {
+    color: #e0d7ff;
+    font-size: 13px;
+    padding: 8px 12px;
+    margin: 6px 0;
+    background: rgba(124,58,237,0.15);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.step-num {
+    background: #7c3aed;
+    color: white;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+.category-tag {
+    display: inline-block;
+    background: rgba(124,58,237,0.2);
+    border: 1px solid rgba(167,139,250,0.3);
+    border-radius: 20px;
+    padding: 4px 12px;
+    margin: 4px 3px;
+    font-size: 12px;
+    color: #c4b5fd;
+}
+.section-label {
+    color: #c084fc;
     font-weight: 700;
     font-size: 18px;
+    margin: 24px 0 12px 0;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(167,139,250,0.2);
 }
-
-/* Footer */
 .footer {
     text-align: center;
     color: #6b7280;
     font-size: 13px;
-    padding: 20px;
+    padding: 24px;
+    margin-top: 20px;
     border-top: 1px solid rgba(167,139,250,0.1);
-    margin-top: 30px;
 }
 </style>
 """, unsafe_allow_html=True)
@@ -152,6 +210,7 @@ CATEGORY_NAMES = [
     "Arbitration", "Unilateral Termination"
 ]
 CATEGORY_WEIGHTS = {0:0.9, 1:0.8, 2:0.7, 3:0.6, 4:0.5, 5:0.5, 6:0.8, 7:0.7}
+CATEGORY_ICONS = ["⚖️","✏️","🗑️","📝","🌍","🏛️","🔒","❌"]
 
 def preprocess_text(text):
     text = str(text).lower()
@@ -180,35 +239,59 @@ def load_model():
     model.eval()
     return tokenizer, model
 
-# Header
+# ── HEADER ────────────────────────────────────────────────────
 st.markdown("""
-<div style='text-align:center; padding: 30px 0 10px 0;'>
-    <div style='font-size: 3.5rem; margin-bottom: 5px;'>⚖️</div>
-    <h1 style='font-size: 3rem; font-weight: 800; background: linear-gradient(135deg, #c084fc, #818cf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin: 0;'>FinePrint</h1>
-    <p style='color: #9ca3af; font-size: 1.1rem; margin-top: 8px;'>AI-Powered Unfair Clause Detector in Terms of Service Documents</p>
+<div style='text-align:center; padding: 40px 0 20px 0;'>
+    <div style='font-size: 4rem;'>⚖️</div>
+    <h1 style='
+        font-size: 3.8rem;
+        font-weight: 900;
+        background: linear-gradient(135deg, #e879f9, #818cf8, #38bdf8);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin: 8px 0 4px 0;
+        letter-spacing: -1px;
+    '>FinePrint</h1>
+    <p style='color: #a78bfa; font-size: 1.1rem; margin: 0; font-weight: 400; letter-spacing: 0.5px;'>
+        Detect Unfair Clauses in Terms of Service using Legal-BERT AI
+    </p>
+    <p style='color: #6b7280; font-size: 0.9rem; margin-top: 6px;'>
+        Fine-tuned on UNFAIR-ToS Dataset &nbsp;•&nbsp; Test Micro F1: <strong style="color:#c084fc;">80.22%</strong>
+    </p>
 </div>
+<hr>
 """, unsafe_allow_html=True)
-
-st.markdown("<hr>", unsafe_allow_html=True)
 
 tokenizer, model = load_model()
 
-col1, col2 = st.columns([2, 1])
+# ── INPUT + GUIDE ─────────────────────────────────────────────
+col1, col2 = st.columns([3, 2])
+
 with col1:
-    st.markdown('<div class="section-header">📋 Paste Your Terms of Service</div>', unsafe_allow_html=True)
-    text = st.text_area("", height=250,
-        placeholder="Paste your Terms of Service here...\n\nExample:\nWe may terminate your account at any time without notice.\nBy using this service you agree to all future terms...")
+    st.markdown('<div class="section-label">📋 Paste Your Terms of Service Document</div>', unsafe_allow_html=True)
+    text = st.text_area("", height=280,
+        placeholder="Paste your Terms of Service here...\n\nExample:\nWe may terminate your account at any time without notice.\nBy using this service you agree to all future terms and conditions.\nAll disputes must be resolved through binding arbitration only.")
 
 with col2:
-    st.markdown('<div class="section-header">💡 How It Works</div>', unsafe_allow_html=True)
-    st.info("1. Paste your ToS document\n2. Click **Analyze Document**\n3. See which clauses are unfair\n4. Download your results as CSV")
-    st.markdown('<div class="section-header">⚠️ Unfair Categories</div>', unsafe_allow_html=True)
-    for name in CATEGORY_NAMES:
-        st.markdown(f"<p style='color:#c4b5fd; margin:4px 0;'>• {name}</p>", unsafe_allow_html=True)
+    st.markdown("""
+    <div class="info-panel">
+        <div class="info-title">💡 How It Works</div>
+        <div class="info-step"><span class="step-num">1</span> Paste your ToS document in the text box</div>
+        <div class="info-step"><span class="step-num">2</span> Click the Analyze Document button</div>
+        <div class="info-step"><span class="step-num">3</span> See verdict for each clause</div>
+        <div class="info-step"><span class="step-num">4</span> Download your results as CSV</div>
+    </div>
+    <div class="info-panel">
+        <div class="info-title">⚠️ 8 Unfair Clause Categories</div>
+    """, unsafe_allow_html=True)
+    for i, name in enumerate(CATEGORY_NAMES):
+        st.markdown(f'<span class="category-tag">{CATEGORY_ICONS[i]} {name}</span>', unsafe_allow_html=True)
+    st.markdown('</div>', unsafe_allow_html=True)
 
 st.markdown("<br>", unsafe_allow_html=True)
 
-if st.button("🔍 Analyze Document", type="primary", use_container_width=True):
+# ── ANALYZE BUTTON ────────────────────────────────────────────
+if st.button("🔍  Analyze Document", type="primary", use_container_width=True):
     if text.strip():
         sentences = [s.strip() for s in re.split(r'(?<=[.!?])\s+', text) if len(s.strip()) > 10]
         results = []
@@ -224,66 +307,67 @@ if st.button("🔍 Analyze Document", type="primary", use_container_width=True):
             flagged = [CATEGORY_NAMES[j] for j in range(8) if preds[j] == 1]
             verdict = "UNFAIR" if preds.sum() > 0 else "FAIR"
             results.append((sentence, verdict, risk, badge, flagged))
-            progress.progress((idx + 1) / len(sentences), text=f"Analyzing clause {idx+1} of {len(sentences)}...")
+            progress.progress((idx+1)/len(sentences), text=f"Analyzing clause {idx+1} of {len(sentences)}...")
         progress.empty()
 
+        # Summary
         st.markdown("<hr>", unsafe_allow_html=True)
-        st.markdown('<div class="section-header">📊 Document Summary</div>', unsafe_allow_html=True)
-
+        st.markdown('<div class="section-label">📊 Document Summary</div>', unsafe_allow_html=True)
         total = len(results)
         unfair = sum(1 for r in results if r[1] == "UNFAIR")
         fair = total - unfair
         avg_risk = round(sum(r[2] for r in results) / total, 2)
         doc_badge = assign_severity(avg_risk)
+        badge_colors = {"FAIR":"🟢","LOW":"🟡","MEDIUM":"🟠","HIGH":"🔴"}
 
         c1, c2, c3, c4 = st.columns(4)
         c1.metric("Total Sentences", total)
         c2.metric("Unfair Clauses", unfair)
         c3.metric("Fair Sentences", fair)
         c4.metric("Overall Risk", f"{avg_risk}%")
+        st.markdown(f"<h3 style='color:#c084fc; margin-top:10px;'>Document Severity: {badge_colors[doc_badge]} {doc_badge}</h3>", unsafe_allow_html=True)
 
-        badge_colors = {"FAIR":"🟢","LOW":"🟡","MEDIUM":"🟠","HIGH":"🔴"}
-        st.markdown(f"<h3 style='color:#c084fc;'>Document Severity: {badge_colors[doc_badge]} {doc_badge}</h3>", unsafe_allow_html=True)
-
+        # Chart
         cat_counts = Counter()
         for _, _, _, _, flagged in results:
-            for cat in flagged:
-                cat_counts[cat] += 1
-
+            for cat in flagged: cat_counts[cat] += 1
         if cat_counts:
-            st.markdown('<div class="section-header">📈 Unfair Category Breakdown</div>', unsafe_allow_html=True)
-            df_chart = pd.DataFrame(cat_counts.items(), columns=["Category", "Count"]).sort_values("Count")
+            st.markdown('<div class="section-label">📈 Unfair Category Breakdown</div>', unsafe_allow_html=True)
+            df_chart = pd.DataFrame(cat_counts.items(), columns=["Category","Count"]).sort_values("Count")
             fig = px.bar(df_chart, x="Count", y="Category", orientation="h",
                         color="Count", color_continuous_scale="Purples")
-            fig.update_layout(
-                showlegend=False, height=350,
-                paper_bgcolor="rgba(0,0,0,0)",
-                plot_bgcolor="rgba(0,0,0,0)",
+            fig.update_layout(showlegend=False, height=350,
+                paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
                 font_color="#e0d7ff",
-                xaxis=dict(gridcolor="rgba(255,255,255,0.1)"),
-                yaxis=dict(gridcolor="rgba(255,255,255,0.1)")
-            )
+                xaxis=dict(gridcolor="rgba(255,255,255,0.08)"),
+                yaxis=dict(gridcolor="rgba(255,255,255,0.08)"))
             st.plotly_chart(fig, use_container_width=True)
 
-        st.markdown('<div class="section-header">🔍 Clause-by-Clause Analysis</div>', unsafe_allow_html=True)
+        # Clause cards
+        st.markdown('<div class="section-label">🔍 Clause-by-Clause Analysis</div>', unsafe_allow_html=True)
         for sentence, verdict, risk, badge, flagged in results:
             cats = ", ".join(flagged) if flagged else "None"
             icon = {"HIGH":"🔴","MEDIUM":"🟠","LOW":"🟡","FAIR":"🟢"}[badge]
             css_class = f"card-{badge.lower()}"
             st.markdown(f"""
             <div class="{css_class}">
-                <div class="card-title">{icon} [{badge}] — {verdict}</div>
-                <div class="card-text">{sentence}</div>
-                <div class="card-meta">Risk: {risk}% &nbsp;|&nbsp; Categories: {cats}</div>
+                <div class="card-verdict">{icon} &nbsp;[{badge}] — {verdict}</div>
+                <div class="card-sentence">{sentence}</div>
+                <div class="card-meta">📊 Risk: {risk}% &nbsp;&nbsp;|&nbsp;&nbsp; 🏷️ Categories: {cats}</div>
             </div>
             """, unsafe_allow_html=True)
 
+        # Download
         st.markdown("<hr>", unsafe_allow_html=True)
         df_results = pd.DataFrame(results, columns=["Sentence","Verdict","Risk%","Severity","Categories"])
         df_results["Categories"] = df_results["Categories"].apply(lambda x: ", ".join(x))
-        st.download_button("📥 Download Analysis as CSV", df_results.to_csv(index=False),
+        st.download_button("📥  Download Full Analysis as CSV", df_results.to_csv(index=False),
                           "fineprint_analysis.csv", "text/csv", use_container_width=True)
     else:
-        st.warning("Please paste a ToS document to analyze.")
+        st.warning("⚠️  Please paste a Terms of Service document to analyze.")
 
-st.markdown('<div class="footer">Built with Legal-BERT &nbsp;|&nbsp; UNFAIR-ToS Dataset &nbsp;|&nbsp; Test Micro F1: 80.22%</div>', unsafe_allow_html=True)
+st.markdown("""
+<div class="footer">
+    ⚖️ FinePrint &nbsp;•&nbsp; Built with Legal-BERT &nbsp;•&nbsp; UNFAIR-ToS Dataset (LexGLUE) &nbsp;•&nbsp; Test Micro F1: 80.22%
+</div>
+""", unsafe_allow_html=True)

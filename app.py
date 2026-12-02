@@ -125,22 +125,15 @@ if st.button("🔍 Analyze Document", type="primary", use_container_width=True):
                 return_tensors="pt"
             )
 
-            # ── UPDATED PREDICTION SECTION ────────────────────
             with torch.no_grad():
                 logits = model(**enc).logits
-
-                # Calculate probability scores for all 8 categories
                 probabilities = torch.sigmoid(logits).cpu().numpy()[0]
-
-                # Predict categories using the existing 0.5 threshold
                 preds = (probabilities > 0.5).astype(int)
 
             # Display probability scores
             st.write("### Model Probability Scores")
-
             for category, score in zip(CATEGORY_NAMES, probabilities):
                 st.write(f"{category}: {score * 100:.2f}%")
-            # ── END UPDATED SECTION ───────────────────────────
 
             risk = compute_risk(preds)
             badge = assign_severity(risk)
@@ -150,6 +143,13 @@ if st.button("🔍 Analyze Document", type="primary", use_container_width=True):
                 if preds[j] == 1
             ]
             verdict = "UNFAIR" if preds.sum() > 0 else "FAIR"
+
+            # ── DEBUG OUTPUT ──────────────────────────────────
+            st.write("### Debug Information")
+            st.write("DEBUG - Predictions:", preds)
+            st.write("DEBUG - Number of flagged categories:", preds.sum())
+            st.write("DEBUG - Verdict:", verdict)
+            # ── END DEBUG OUTPUT ──────────────────────────────
 
             results.append((sentence, verdict, risk, badge, flagged))
 

@@ -278,7 +278,7 @@ if st.button("🔍  Analyze Document", type="primary", use_container_width=True)
             enc = tokenizer(clean, max_length=128, padding="max_length", truncation=True, return_tensors="pt")
             with torch.no_grad():
                 logits = model(**enc).logits
-                preds = (torch.sigmoid(logits).numpy() > 0.5).astype(int)[0]
+                preds = (torch.sigmoid(logits).numpy() > 0.35).astype(int)[0]
             risk = compute_risk(preds)
             badge = assign_severity(risk)
             flagged = [CATEGORY_NAMES[j] for j in range(8) if preds[j] == 1]

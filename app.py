@@ -1,4 +1,3 @@
-
 import streamlit as st
 import torch
 import os
@@ -46,20 +45,15 @@ def preprocess_text(text):
     return text
 
 def compute_risk(preds):
-    if preds.sum() == 0:
-        return 0.0
+    if preds.sum() == 0: return 0.0
     total = sum(CATEGORY_WEIGHTS[i] * preds[i] for i in range(8))
     return round((total / sum(CATEGORY_WEIGHTS.values())) * 100, 2)
 
 def assign_severity(risk):
-    if risk == 0:
-        return "FAIR"
-    elif risk <= 30:
-        return "LOW"
-    elif risk <= 60:
-        return "MEDIUM"
-    else:
-        return "HIGH"
+    if risk == 0: return "FAIR"
+    elif risk <= 30: return "LOW"
+    elif risk <= 60: return "MEDIUM"
+    else: return "HIGH"
 
 # ── Load Model ────────────────────────────────────────────────
 @st.cache_resource
@@ -106,57 +100,23 @@ with col2:
 # ── Analyze Button ────────────────────────────────────────────
 if st.button("🔍 Analyze Document", type="primary", use_container_width=True):
     if text.strip():
-        sentences = [
-            s.strip()
-            for s in re.split(r'(?<=[.!?])\s+', text)
-            if len(s.strip()) > 10
-        ]
+        sentences = [s.strip() for s in re.split(r'(?<=[.!?])\s+', text) if len(s.strip()) > 10]
 
         results = []
         progress = st.progress(0, text="Analyzing clauses...")
 
         for idx, sentence in enumerate(sentences):
             clean = preprocess_text(sentence)
-            enc = tokenizer(
-                clean,
-                max_length=128,
-                padding="max_length",
-                truncation=True,
-                return_tensors="pt"
-            )
-
+            enc = tokenizer(clean, max_length=128, padding="max_length", truncation=True, return_tensors="pt")
             with torch.no_grad():
                 logits = model(**enc).logits
-                probabilities = torch.sigmoid(logits).cpu().numpy()[0]
-                st.write("ACTUAL PROBABILITIES:", probabilities.tolist()) st.write("ACTUAL PREDICTIONS:", preds.tolist())
-
-            # Display probability scores
-            st.write("### Model Probability Scores")
-            for category, score in zip(CATEGORY_NAMES, probabilities):
-                st.write(f"{category}: {score * 100:.2f}%")
-
+                preds = (torch.sigmoid(logits).numpy() > 0.5).astype(int)[0]
             risk = compute_risk(preds)
             badge = assign_severity(risk)
-            flagged = [
-                CATEGORY_NAMES[j]
-                for j in range(8)
-                if preds[j] == 1
-            ]
+            flagged = [CATEGORY_NAMES[j] for j in range(8) if preds[j] == 1]
             verdict = "UNFAIR" if preds.sum() > 0 else "FAIR"
-
-            # ── DEBUG OUTPUT ──────────────────────────────────
-            st.write("### Debug Information")
-            st.write("DEBUG - Predictions:", preds)
-            st.write("DEBUG - Number of flagged categories:", preds.sum())
-            st.write("DEBUG - Verdict:", verdict)
-            # ── END DEBUG OUTPUT ──────────────────────────────
-
             results.append((sentence, verdict, risk, badge, flagged))
-
-            progress.progress(
-                (idx + 1) / len(sentences),
-                text=f"Analyzing clause {idx+1} of {len(sentences)}..."
-            )
+            progress.progress((idx + 1) / len(sentences), text=f"Analyzing clause {idx+1} of {len(sentences)}...")
 
         progress.empty()
 
@@ -183,28 +143,17 @@ if st.button("🔍 Analyze Document", type="primary", use_container_width=True):
         # ── Category Chart ────────────────────────────────────
         from collections import Counter
         cat_counts = Counter()
-
         for _, _, _, _, flagged in results:
             for cat in flagged:
                 cat_counts[cat] += 1
 
         if cat_counts:
             st.markdown("### 📈 Unfair Category Breakdown")
-            df_chart = pd.DataFrame(
-                cat_counts.items(),
-                columns=["Category", "Count"]
-            )
+            df_chart = pd.DataFrame(cat_counts.items(), columns=["Category", "Count"])
             df_chart = df_chart.sort_values("Count", ascending=True)
-
-            fig = px.bar(
-                df_chart,
-                x="Count",
-                y="Category",
-                orientation="h",
-                color="Count",
-                color_continuous_scale="Reds",
-                title="Which Unfair Categories Were Found?"
-            )
+            fig = px.bar(df_chart, x="Count", y="Category", orientation="h",
+                        color="Count", color_continuous_scale="Reds",
+                        title="Which Unfair Categories Were Found?")
             fig.update_layout(showlegend=False, height=350)
             st.plotly_chart(fig, use_container_width=True)
 
@@ -215,7 +164,6 @@ if st.button("🔍 Analyze Document", type="primary", use_container_width=True):
             cats = ", ".join(flagged) if flagged else "None"
             icon = {"HIGH":"🔴","MEDIUM":"🟠","LOW":"🟡","FAIR":"🟢"}[badge]
             css_class = badge.lower()
-
             st.markdown(f"""
             <div class="{css_class}">
                 <strong>{icon} [{badge}] {verdict}</strong><br>
@@ -227,17 +175,9 @@ if st.button("🔍 Analyze Document", type="primary", use_container_width=True):
         # ── Download Results ──────────────────────────────────
         st.markdown("---")
         st.markdown("### 💾 Download Results")
-
-        df_results = pd.DataFrame(
-            results,
-            columns=["Sentence","Verdict","Risk%","Severity","Categories"]
-        )
-        df_results["Categories"] = df_results["Categories"].apply(
-            lambda x: ", ".join(x)
-        )
-
+        df_results = pd.DataFrame(results, columns=["Sentence","Verdict","Risk%","Severity","Categories"])
+        df_results["Categories"] = df_results["Categories"].apply(lambda x: ", ".join(x))
         csv = df_results.to_csv(index=False)
-
         st.download_button(
             label="📥 Download Analysis as CSV",
             data=csv,

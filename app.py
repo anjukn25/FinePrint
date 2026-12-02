@@ -7,7 +7,7 @@ import pandas as pd
 import plotly.express as px
 from collections import Counter
 
-st.set_page_config(page_title="FinePrint — Unfair Clause Detector", page_icon="⚖️", layout="wide")
+st.set_page_config(page_title="FinePrint — Unfair Clause Detector", page_icon="📜", layout="wide")
 
 st.markdown("""
 <style>
@@ -15,191 +15,174 @@ st.markdown("""
 * { font-family: 'Inter', sans-serif; }
 
 [data-testid="stAppViewContainer"] {
-    background: linear-gradient(160deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+    background: linear-gradient(135deg, #020617 0%, #0f172a 40%, #1e1b4b 70%, #0f0c29 100%);
     min-height: 100vh;
 }
 [data-testid="stHeader"] { background: transparent; }
 
-/* Input text area - light colored box */
+/* All text white */
+p, div, span, label, h1, h2, h3, h4, li { color: #ffffff !important; }
+
+/* Input text area - light box */
 [data-testid="stTextArea"] textarea {
-    background: #f8f7ff !important;
-    border: 2px solid rgba(167,139,250,0.5) !important;
+    background: rgba(255,255,255,0.92) !important;
+    border: 2px solid rgba(167,139,250,0.6) !important;
     border-radius: 14px !important;
-    color: #1a1a2e !important;
+    color: #0f0c29 !important;
     font-size: 14px !important;
     padding: 14px !important;
 }
 [data-testid="stTextArea"] textarea:focus {
     border: 2px solid #a855f7 !important;
-    box-shadow: 0 0 0 3px rgba(168,85,247,0.2) !important;
+    box-shadow: 0 0 0 3px rgba(168,85,247,0.3) !important;
 }
-[data-testid="stTextArea"] label {
-    color: #c4b5fd !important;
-    font-weight: 600 !important;
-    font-size: 15px !important;
-}
+[data-testid="stTextArea"] label { color: #ffffff !important; font-weight: 600 !important; font-size: 15px !important; }
 
 /* Metric boxes */
 [data-testid="metric-container"] {
-    background: rgba(255,255,255,0.07);
-    border: 1px solid rgba(167,139,250,0.25);
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
     border-radius: 16px;
     padding: 18px;
-    backdrop-filter: blur(10px);
 }
-[data-testid="stMetricValue"] { color: #c084fc !important; font-weight: 800 !important; font-size: 2rem !important; }
-[data-testid="stMetricLabel"] { color: #a78bfa !important; font-weight: 600 !important; }
+[data-testid="stMetricValue"] { color: #e9d5ff !important; font-weight: 800 !important; font-size: 2rem !important; }
+[data-testid="stMetricLabel"] { color: #ffffff !important; font-weight: 600 !important; }
 
 /* Analyze button */
 [data-testid="baseButton-primary"] {
-    background: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%) !important;
+    background: linear-gradient(135deg, #6d28d9 0%, #9333ea 100%) !important;
     border: none !important;
     border-radius: 14px !important;
     font-weight: 700 !important;
     font-size: 17px !important;
     letter-spacing: 1px !important;
-    box-shadow: 0 6px 25px rgba(124,58,237,0.5) !important;
+    box-shadow: 0 6px 25px rgba(109,40,217,0.6) !important;
     color: white !important;
     padding: 14px !important;
 }
 
 /* Download button */
 [data-testid="baseButton-secondary"] {
-    background: rgba(255,255,255,0.05) !important;
-    border: 2px solid rgba(167,139,250,0.4) !important;
+    background: rgba(255,255,255,0.08) !important;
+    border: 2px solid rgba(255,255,255,0.3) !important;
     border-radius: 14px !important;
-    color: #c084fc !important;
+    color: #ffffff !important;
     font-weight: 600 !important;
 }
 
-/* Info box */
 [data-testid="stInfo"] {
-    background: rgba(124,58,237,0.12) !important;
-    border: 1px solid rgba(167,139,250,0.25) !important;
+    background: rgba(255,255,255,0.08) !important;
+    border: 1px solid rgba(255,255,255,0.2) !important;
     border-radius: 12px !important;
-    color: #e0d7ff !important;
+    color: #ffffff !important;
 }
 
-/* Progress */
-[data-testid="stProgressBar"] > div { background: linear-gradient(90deg, #7c3aed, #a855f7) !important; }
-
-/* Warning */
 [data-testid="stAlert"] {
-    background: rgba(234,179,8,0.1) !important;
-    border: 1px solid rgba(234,179,8,0.3) !important;
+    background: rgba(234,179,8,0.12) !important;
+    border: 1px solid rgba(234,179,8,0.4) !important;
     border-radius: 12px !important;
-    color: #fde68a !important;
+    color: #ffffff !important;
 }
 
-hr { border-color: rgba(167,139,250,0.15) !important; }
+hr { border-color: rgba(255,255,255,0.12) !important; }
 
-/* Clause cards */
+/* Clause result cards */
 .card-high {
-    background: linear-gradient(135deg, rgba(239,68,68,0.12), rgba(239,68,68,0.04));
-    border: 1px solid rgba(239,68,68,0.35);
+    background: rgba(239,68,68,0.15);
+    border: 1px solid rgba(239,68,68,0.5);
     border-left: 5px solid #ef4444;
-    border-radius: 14px;
-    padding: 18px 22px;
-    margin: 10px 0;
-    backdrop-filter: blur(5px);
+    border-radius: 14px; padding: 18px 22px; margin: 10px 0;
 }
 .card-medium {
-    background: linear-gradient(135deg, rgba(249,115,22,0.12), rgba(249,115,22,0.04));
-    border: 1px solid rgba(249,115,22,0.35);
+    background: rgba(249,115,22,0.15);
+    border: 1px solid rgba(249,115,22,0.5);
     border-left: 5px solid #f97316;
-    border-radius: 14px;
-    padding: 18px 22px;
-    margin: 10px 0;
-    backdrop-filter: blur(5px);
+    border-radius: 14px; padding: 18px 22px; margin: 10px 0;
 }
 .card-low {
-    background: linear-gradient(135deg, rgba(234,179,8,0.12), rgba(234,179,8,0.04));
-    border: 1px solid rgba(234,179,8,0.35);
+    background: rgba(234,179,8,0.15);
+    border: 1px solid rgba(234,179,8,0.5);
     border-left: 5px solid #eab308;
-    border-radius: 14px;
-    padding: 18px 22px;
-    margin: 10px 0;
-    backdrop-filter: blur(5px);
+    border-radius: 14px; padding: 18px 22px; margin: 10px 0;
 }
 .card-fair {
-    background: linear-gradient(135deg, rgba(34,197,94,0.12), rgba(34,197,94,0.04));
-    border: 1px solid rgba(34,197,94,0.35);
+    background: rgba(34,197,94,0.15);
+    border: 1px solid rgba(34,197,94,0.5);
     border-left: 5px solid #22c55e;
-    border-radius: 14px;
-    padding: 18px 22px;
-    margin: 10px 0;
-    backdrop-filter: blur(5px);
+    border-radius: 14px; padding: 18px 22px; margin: 10px 0;
 }
-.card-verdict { font-weight: 700; font-size: 15px; color: #e0d7ff; margin-bottom: 8px; }
-.card-sentence { font-size: 14px; color: #c4b5fd; margin-bottom: 8px; line-height: 1.6; }
-.card-meta { font-size: 12px; color: #9ca3af; }
+.card-verdict { font-weight: 700; font-size: 15px; color: #ffffff !important; margin-bottom: 8px; }
+.card-sentence { font-size: 14px; color: #e2e8f0 !important; margin-bottom: 8px; line-height: 1.6; }
+.card-meta { font-size: 12px; color: #cbd5e1 !important; }
 
-/* Info panels */
+/* How it works panel - LIGHT box */
 .info-panel {
-    background: rgba(255,255,255,0.05);
-    border: 1px solid rgba(167,139,250,0.2);
+    background: rgba(255,255,255,0.13);
+    border: 1px solid rgba(255,255,255,0.3);
     border-radius: 16px;
     padding: 20px;
     margin-bottom: 16px;
+    backdrop-filter: blur(10px);
 }
 .info-title {
-    color: #c084fc;
+    color: #ffffff !important;
     font-weight: 700;
     font-size: 15px;
     margin-bottom: 12px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
 }
+
+/* How it works steps - LIGHT individual boxes */
 .info-step {
-    color: #e0d7ff;
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 10px;
+    color: #ffffff !important;
     font-size: 13px;
-    padding: 8px 12px;
-    margin: 6px 0;
-    background: rgba(124,58,237,0.15);
-    border-radius: 8px;
+    padding: 10px 14px;
+    margin: 7px 0;
     display: flex;
     align-items: center;
     gap: 10px;
 }
 .step-num {
     background: #7c3aed;
-    color: white;
-    width: 22px;
-    height: 22px;
+    color: white !important;
+    width: 24px; height: 24px;
     border-radius: 50%;
     display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 12px;
-    font-weight: 700;
+    align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 700;
     flex-shrink: 0;
 }
+
+/* Category tags - LIGHT boxes with white text */
 .category-tag {
     display: inline-block;
-    background: rgba(124,58,237,0.2);
-    border: 1px solid rgba(167,139,250,0.3);
-    border-radius: 20px;
-    padding: 4px 12px;
-    margin: 4px 3px;
-    font-size: 12px;
-    color: #c4b5fd;
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 10px;
+    padding: 7px 14px;
+    margin: 5px 4px;
+    font-size: 13px;
+    color: #ffffff !important;
+    font-weight: 500;
 }
+
 .section-label {
-    color: #c084fc;
+    color: #ffffff !important;
     font-weight: 700;
     font-size: 18px;
     margin: 24px 0 12px 0;
     padding-bottom: 8px;
-    border-bottom: 1px solid rgba(167,139,250,0.2);
+    border-bottom: 1px solid rgba(255,255,255,0.15);
 }
 .footer {
     text-align: center;
-    color: #6b7280;
+    color: rgba(255,255,255,0.5) !important;
     font-size: 13px;
     padding: 24px;
     margin-top: 20px;
-    border-top: 1px solid rgba(167,139,250,0.1);
+    border-top: 1px solid rgba(255,255,255,0.1);
 }
 </style>
 """, unsafe_allow_html=True)
@@ -242,21 +225,28 @@ def load_model():
 # ── HEADER ────────────────────────────────────────────────────
 st.markdown("""
 <div style='text-align:center; padding: 40px 0 20px 0;'>
-    <div style='font-size: 4rem;'>⚖️</div>
+    <div style='font-size: 3.5rem; margin-bottom: 4px;'>
+        <svg width="72" height="72" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="36" cy="36" r="34" fill="rgba(124,58,237,0.25)" stroke="rgba(167,139,250,0.6)" stroke-width="2"/>
+          <text x="36" y="48" text-anchor="middle" font-size="34">🔍</text>
+          <circle cx="52" cy="20" r="10" fill="rgba(168,85,247,0.4)" stroke="#a855f7" stroke-width="1.5"/>
+          <text x="52" y="25" text-anchor="middle" font-size="12">📋</text>
+        </svg>
+    </div>
     <h1 style='
         font-size: 3.8rem;
         font-weight: 900;
-        background: linear-gradient(135deg, #e879f9, #818cf8, #38bdf8);
+        background: linear-gradient(135deg, #f0abfc, #818cf8, #67e8f9);
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
         margin: 8px 0 4px 0;
         letter-spacing: -1px;
     '>FinePrint</h1>
-    <p style='color: #a78bfa; font-size: 1.1rem; margin: 0; font-weight: 400; letter-spacing: 0.5px;'>
+    <p style='color: #ffffff; font-size: 1.1rem; margin: 0; font-weight: 500; letter-spacing: 0.5px;'>
         Detect Unfair Clauses in Terms of Service using Legal-BERT AI
     </p>
-    <p style='color: #6b7280; font-size: 0.9rem; margin-top: 6px;'>
-        Fine-tuned on UNFAIR-ToS Dataset &nbsp;•&nbsp; Test Micro F1: <strong style="color:#c084fc;">80.22%</strong>
+    <p style='color: rgba(255,255,255,0.55); font-size: 0.9rem; margin-top: 6px;'>
+        Fine-tuned on UNFAIR-ToS Dataset &nbsp;•&nbsp; Test Micro F1: <strong style="color:#d8b4fe;">80.22%</strong>
     </p>
 </div>
 <hr>
@@ -325,7 +315,7 @@ if st.button("🔍  Analyze Document", type="primary", use_container_width=True)
         c2.metric("Unfair Clauses", unfair)
         c3.metric("Fair Sentences", fair)
         c4.metric("Overall Risk", f"{avg_risk}%")
-        st.markdown(f"<h3 style='color:#c084fc; margin-top:10px;'>Document Severity: {badge_colors[doc_badge]} {doc_badge}</h3>", unsafe_allow_html=True)
+        st.markdown(f"<h3 style='color:#ffffff; margin-top:10px;'>Document Severity: {badge_colors[doc_badge]} {doc_badge}</h3>", unsafe_allow_html=True)
 
         # Chart
         cat_counts = Counter()
@@ -338,9 +328,9 @@ if st.button("🔍  Analyze Document", type="primary", use_container_width=True)
                         color="Count", color_continuous_scale="Purples")
             fig.update_layout(showlegend=False, height=350,
                 paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
-                font_color="#e0d7ff",
-                xaxis=dict(gridcolor="rgba(255,255,255,0.08)"),
-                yaxis=dict(gridcolor="rgba(255,255,255,0.08)"))
+                font_color="#ffffff",
+                xaxis=dict(gridcolor="rgba(255,255,255,0.1)", color="#ffffff"),
+                yaxis=dict(gridcolor="rgba(255,255,255,0.1)", color="#ffffff"))
             st.plotly_chart(fig, use_container_width=True)
 
         # Clause cards
@@ -368,6 +358,6 @@ if st.button("🔍  Analyze Document", type="primary", use_container_width=True)
 
 st.markdown("""
 <div class="footer">
-    ⚖️ FinePrint &nbsp;•&nbsp; Built with Legal-BERT &nbsp;•&nbsp; UNFAIR-ToS Dataset (LexGLUE) &nbsp;•&nbsp; Test Micro F1: 80.22%
+    📜 FinePrint &nbsp;•&nbsp; Built with Legal-BERT &nbsp;•&nbsp; UNFAIR-ToS Dataset (LexGLUE) &nbsp;•&nbsp; Test Micro F1: 80.22%
 </div>
 """, unsafe_allow_html=True)

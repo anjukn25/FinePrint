@@ -128,7 +128,7 @@ if st.button("🔍 Analyze Document", type="primary", use_container_width=True):
             with torch.no_grad():
                 logits = model(**enc).logits
                 probabilities = torch.sigmoid(logits).cpu().numpy()[0]
-                preds = (probabilities > 0.5).astype(int)
+                st.write("ACTUAL PROBABILITIES:", probabilities.tolist()) st.write("ACTUAL PREDICTIONS:", preds.tolist())
 
             # Display probability scores
             st.write("### Model Probability Scores")

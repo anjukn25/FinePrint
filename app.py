@@ -20,10 +20,8 @@ st.markdown("""
 }
 [data-testid="stHeader"] { background: transparent; }
 
-/* All text white */
 p, div, span, label, h1, h2, h3, h4, li { color: #ffffff !important; }
 
-/* Input text area - light box */
 [data-testid="stTextArea"] textarea {
     background: rgba(255,255,255,0.92) !important;
     border: 2px solid rgba(167,139,250,0.6) !important;
@@ -38,7 +36,6 @@ p, div, span, label, h1, h2, h3, h4, li { color: #ffffff !important; }
 }
 [data-testid="stTextArea"] label { color: #ffffff !important; font-weight: 600 !important; font-size: 15px !important; }
 
-/* Metric boxes */
 [data-testid="metric-container"] {
     background: rgba(255,255,255,0.1);
     border: 1px solid rgba(255,255,255,0.2);
@@ -48,7 +45,6 @@ p, div, span, label, h1, h2, h3, h4, li { color: #ffffff !important; }
 [data-testid="stMetricValue"] { color: #e9d5ff !important; font-weight: 800 !important; font-size: 2rem !important; }
 [data-testid="stMetricLabel"] { color: #ffffff !important; font-weight: 600 !important; }
 
-/* Analyze button */
 [data-testid="baseButton-primary"] {
     background: linear-gradient(135deg, #6d28d9 0%, #9333ea 100%) !important;
     border: none !important;
@@ -61,7 +57,6 @@ p, div, span, label, h1, h2, h3, h4, li { color: #ffffff !important; }
     padding: 14px !important;
 }
 
-/* Download button */
 [data-testid="baseButton-secondary"] {
     background: rgba(255,255,255,0.08) !important;
     border: 2px solid rgba(255,255,255,0.3) !important;
@@ -76,7 +71,6 @@ p, div, span, label, h1, h2, h3, h4, li { color: #ffffff !important; }
     border-radius: 12px !important;
     color: #ffffff !important;
 }
-
 [data-testid="stAlert"] {
     background: rgba(234,179,8,0.12) !important;
     border: 1px solid rgba(234,179,8,0.4) !important;
@@ -86,55 +80,26 @@ p, div, span, label, h1, h2, h3, h4, li { color: #ffffff !important; }
 
 hr { border-color: rgba(255,255,255,0.12) !important; }
 
-/* Clause result cards */
-.card-high {
-    background: rgba(239,68,68,0.15);
-    border: 1px solid rgba(239,68,68,0.5);
-    border-left: 5px solid #ef4444;
-    border-radius: 14px; padding: 18px 22px; margin: 10px 0;
-}
-.card-medium {
-    background: rgba(249,115,22,0.15);
-    border: 1px solid rgba(249,115,22,0.5);
-    border-left: 5px solid #f97316;
-    border-radius: 14px; padding: 18px 22px; margin: 10px 0;
-}
-.card-low {
-    background: rgba(234,179,8,0.15);
-    border: 1px solid rgba(234,179,8,0.5);
-    border-left: 5px solid #eab308;
-    border-radius: 14px; padding: 18px 22px; margin: 10px 0;
-}
-.card-fair {
-    background: rgba(34,197,94,0.15);
-    border: 1px solid rgba(34,197,94,0.5);
-    border-left: 5px solid #22c55e;
-    border-radius: 14px; padding: 18px 22px; margin: 10px 0;
-}
+.card-high { background: rgba(239,68,68,0.15); border: 1px solid rgba(239,68,68,0.5); border-left: 5px solid #ef4444; border-radius: 14px; padding: 18px 22px; margin: 10px 0; }
+.card-medium { background: rgba(249,115,22,0.15); border: 1px solid rgba(249,115,22,0.5); border-left: 5px solid #f97316; border-radius: 14px; padding: 18px 22px; margin: 10px 0; }
+.card-low { background: rgba(234,179,8,0.15); border: 1px solid rgba(234,179,8,0.5); border-left: 5px solid #eab308; border-radius: 14px; padding: 18px 22px; margin: 10px 0; }
+.card-fair { background: rgba(34,197,94,0.15); border: 1px solid rgba(34,197,94,0.5); border-left: 5px solid #22c55e; border-radius: 14px; padding: 18px 22px; margin: 10px 0; }
 .card-verdict { font-weight: 700; font-size: 15px; color: #ffffff !important; margin-bottom: 8px; }
 .card-sentence { font-size: 14px; color: #e2e8f0 !important; margin-bottom: 8px; line-height: 1.6; }
 .card-meta { font-size: 12px; color: #cbd5e1 !important; }
 
-/* How it works panel - LIGHT box */
 .info-panel {
-    background: rgba(255,255,255,0.13);
-    border: 1px solid rgba(255,255,255,0.3);
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.22);
     border-radius: 16px;
-    padding: 20px;
+    padding: 20px 22px;
     margin-bottom: 16px;
     backdrop-filter: blur(10px);
 }
-.info-title {
-    color: #ffffff !important;
-    font-weight: 700;
-    font-size: 15px;
-    margin-bottom: 12px;
-}
-
-/* How it works steps - LIGHT individual boxes */
+.info-title { color: #ffffff !important; font-weight: 700; font-size: 15px; margin-bottom: 14px; }
 .info-step {
-    background: rgba(255,255,255,0.18);
-    border: 1px solid rgba(255,255,255,0.25);
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.18);
     border-radius: 10px;
     color: #ffffff !important;
     font-size: 13px;
@@ -154,18 +119,21 @@ hr { border-color: rgba(255,255,255,0.12) !important; }
     font-size: 12px; font-weight: 700;
     flex-shrink: 0;
 }
-
-/* Category tags - LIGHT boxes with white text */
-.category-tag {
-    display: inline-block;
-    background: rgba(255,255,255,0.18);
-    border: 1px solid rgba(255,255,255,0.35);
-    border-radius: 10px;
-    padding: 7px 14px;
-    margin: 5px 4px;
+.bullet-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
     font-size: 13px;
     color: #ffffff !important;
-    font-weight: 500;
+}
+.bullet-item:last-child { border-bottom: none; }
+.bullet-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: #a855f7;
+    flex-shrink: 0;
 }
 
 .section-label {
@@ -178,7 +146,7 @@ hr { border-color: rgba(255,255,255,0.12) !important; }
 }
 .footer {
     text-align: center;
-    color: rgba(255,255,255,0.5) !important;
+    color: rgba(255,255,255,0.45) !important;
     font-size: 13px;
     padding: 24px;
     margin-top: 20px;
@@ -225,12 +193,24 @@ def load_model():
 # ── HEADER ────────────────────────────────────────────────────
 st.markdown("""
 <div style='text-align:center; padding: 40px 0 20px 0;'>
-    <div style='font-size: 3.5rem; margin-bottom: 4px;'>
-        <svg width="72" height="72" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="36" cy="36" r="34" fill="rgba(124,58,237,0.25)" stroke="rgba(167,139,250,0.6)" stroke-width="2"/>
-          <text x="36" y="48" text-anchor="middle" font-size="34">🔍</text>
-          <circle cx="52" cy="20" r="10" fill="rgba(168,85,247,0.4)" stroke="#a855f7" stroke-width="1.5"/>
-          <text x="52" y="25" text-anchor="middle" font-size="12">📋</text>
+    <div style='display:inline-block; margin-bottom:12px;'>
+        <svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Document body -->
+          <rect x="14" y="8" width="40" height="52" rx="6" fill="rgba(109,40,217,0.25)" stroke="rgba(167,139,250,0.75)" stroke-width="1.8"/>
+          <!-- Folded corner -->
+          <path d="M42 8 L54 20 L42 20 Z" fill="rgba(109,40,217,0.5)" stroke="rgba(167,139,250,0.75)" stroke-width="1.5"/>
+          <!-- Text lines -->
+          <line x1="22" y1="28" x2="46" y2="28" stroke="rgba(196,181,253,0.7)" stroke-width="2" stroke-linecap="round"/>
+          <line x1="22" y1="36" x2="46" y2="36" stroke="rgba(196,181,253,0.7)" stroke-width="2" stroke-linecap="round"/>
+          <line x1="22" y1="44" x2="36" y2="44" stroke="rgba(196,181,253,0.7)" stroke-width="2" stroke-linecap="round"/>
+          <!-- Magnifying glass circle -->
+          <circle cx="55" cy="55" r="16" fill="rgba(88,28,220,0.35)" stroke="#a855f7" stroke-width="2"/>
+          <circle cx="55" cy="55" r="9" fill="none" stroke="#c084fc" stroke-width="2.2"/>
+          <!-- Magnifying glass handle -->
+          <line x1="62" y1="62" x2="70" y2="70" stroke="#a855f7" stroke-width="3" stroke-linecap="round"/>
+          <!-- Alert dot on doc -->
+          <circle cx="52" cy="16" r="5" fill="#ef4444" stroke="#fca5a5" stroke-width="1.2"/>
+          <text x="52" y="20" text-anchor="middle" font-size="7" fill="white" font-weight="bold">!</text>
         </svg>
     </div>
     <h1 style='
@@ -245,7 +225,7 @@ st.markdown("""
     <p style='color: #ffffff; font-size: 1.1rem; margin: 0; font-weight: 500; letter-spacing: 0.5px;'>
         Detect Unfair Clauses in Terms of Service using Legal-BERT AI
     </p>
-    <p style='color: rgba(255,255,255,0.55); font-size: 0.9rem; margin-top: 6px;'>
+    <p style='color: rgba(255,255,255,0.5); font-size: 0.9rem; margin-top: 6px;'>
         Fine-tuned on UNFAIR-ToS Dataset &nbsp;•&nbsp; Test Micro F1: <strong style="color:#d8b4fe;">80.22%</strong>
     </p>
 </div>
@@ -263,6 +243,7 @@ with col1:
         placeholder="Paste your Terms of Service here...\n\nExample:\nWe may terminate your account at any time without notice.\nBy using this service you agree to all future terms and conditions.\nAll disputes must be resolved through binding arbitration only.")
 
 with col2:
+    # How it works - steps in light boxes
     st.markdown("""
     <div class="info-panel">
         <div class="info-title">💡 How It Works</div>
@@ -271,12 +252,18 @@ with col2:
         <div class="info-step"><span class="step-num">3</span> See verdict for each clause</div>
         <div class="info-step"><span class="step-num">4</span> Download your results as CSV</div>
     </div>
+    """, unsafe_allow_html=True)
+
+    # All 8 categories in ONE box as bullet points
+    bullets = ""
+    for i, name in enumerate(CATEGORY_NAMES):
+        bullets += f'<div class="bullet-item"><span class="bullet-dot"></span>{CATEGORY_ICONS[i]}&nbsp; {name}</div>'
+    st.markdown(f"""
     <div class="info-panel">
         <div class="info-title">⚠️ 8 Unfair Clause Categories</div>
+        {bullets}
+    </div>
     """, unsafe_allow_html=True)
-    for i, name in enumerate(CATEGORY_NAMES):
-        st.markdown(f'<span class="category-tag">{CATEGORY_ICONS[i]} {name}</span>', unsafe_allow_html=True)
-    st.markdown('</div>', unsafe_allow_html=True)
 
 st.markdown("<br>", unsafe_allow_html=True)
 
@@ -300,7 +287,6 @@ if st.button("🔍  Analyze Document", type="primary", use_container_width=True)
             progress.progress((idx+1)/len(sentences), text=f"Analyzing clause {idx+1} of {len(sentences)}...")
         progress.empty()
 
-        # Summary
         st.markdown("<hr>", unsafe_allow_html=True)
         st.markdown('<div class="section-label">📊 Document Summary</div>', unsafe_allow_html=True)
         total = len(results)
@@ -317,7 +303,6 @@ if st.button("🔍  Analyze Document", type="primary", use_container_width=True)
         c4.metric("Overall Risk", f"{avg_risk}%")
         st.markdown(f"<h3 style='color:#ffffff; margin-top:10px;'>Document Severity: {badge_colors[doc_badge]} {doc_badge}</h3>", unsafe_allow_html=True)
 
-        # Chart
         cat_counts = Counter()
         for _, _, _, _, flagged in results:
             for cat in flagged: cat_counts[cat] += 1
@@ -333,7 +318,6 @@ if st.button("🔍  Analyze Document", type="primary", use_container_width=True)
                 yaxis=dict(gridcolor="rgba(255,255,255,0.1)", color="#ffffff"))
             st.plotly_chart(fig, use_container_width=True)
 
-        # Clause cards
         st.markdown('<div class="section-label">🔍 Clause-by-Clause Analysis</div>', unsafe_allow_html=True)
         for sentence, verdict, risk, badge, flagged in results:
             cats = ", ".join(flagged) if flagged else "None"
@@ -347,7 +331,6 @@ if st.button("🔍  Analyze Document", type="primary", use_container_width=True)
             </div>
             """, unsafe_allow_html=True)
 
-        # Download
         st.markdown("<hr>", unsafe_allow_html=True)
         df_results = pd.DataFrame(results, columns=["Sentence","Verdict","Risk%","Severity","Categories"])
         df_results["Categories"] = df_results["Categories"].apply(lambda x: ", ".join(x))
